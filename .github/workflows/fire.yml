@@ -1,13 +1,10 @@
 name: fire
 on:
   schedule:
-    # every 5 min
-    - cron: '*/5 * * * *'
-    # off-peak minute of each hour (less drop risk)
-    - cron: '17 * * * *'
+    - cron: '21 7 * * *'
   workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "fired ${{ github.event_name }} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      - run: echo fired ${{ github.event_name }} $(date -u +%Y-%m-%dT%H:%M:%SZ)
