@@ -1,7 +1,10 @@
-﻿name: fire
+name: fire
 on:
   schedule:
-    - cron: "0,5,10,15,20,25,30,35,40,45,50,55 * * * *"
+    # every 5 min
+    - cron: '*/5 * * * *'
+    # off-peak minute of each hour (less drop risk)
+    - cron: '17 * * * *'
   workflow_dispatch:
 jobs:
   ping:
